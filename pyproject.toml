@@ -1,0 +1,18 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "vector-lite"
+version = "0.1.0"
+description = "Small zero-dependency local vector index with cosine search, persistence and embedding metadata validation."
+readme = "README.md"
+requires-python = ">=3.9"
+license = {text = "MIT"}
+authors = [{name = "piolpro"}]
+
+[project.scripts]
+vector-lite = "vector_lite.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
