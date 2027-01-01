@@ -18,7 +18,12 @@ def main(argv=None):
     if args.command == "build":
         index = VectorIndex()
         for row in load_embedding_jsonl(args.embeddings):
-            index.add(row.get("key") or row.get("id"), row["embedding"], row.get("metadata", {}))
+            key = row.get("key")
+            if key is None:
+                key = row.get("id")
+            if key is None:
+                parser.error("each embedding must have a non-null key or id")
+            index.add(key, row["embedding"], row.get("metadata", {}))
         index.save(args.index)
         print(json.dumps({"indexed": len(index.items), "dimension": index.dimension}))
     else:
